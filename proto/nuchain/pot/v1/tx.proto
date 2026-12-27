@@ -1,0 +1,69 @@
+syntax = "proto3";
+package nuchain.pot.v1;
+
+import "cosmos/msg/v1/msg.proto";
+import "nuchain/pot/v1/pot.proto";
+
+option go_package = "github.com/nuchain/nuchain/x/pot/types";
+
+// Msg is the Proof of Thought message service.
+service Msg {
+  // RegisterThinker registers the caller's Ed25519 public key, so
+  // their receipts can be verified on-chain.
+  rpc RegisterThinker(MsgRegisterThinker) returns (MsgRegisterThinkerResponse);
+  // SubmitTask posts a new task. The caller becomes the payer; a
+  // task with an empty payer is rejected.
+  rpc SubmitTask(MsgSubmitTask) returns (MsgSubmitTaskResponse);
+  // SubmitReceipt submits a signed Proof-of-Thought receipt. If it
+  // verifies, the thinker is paid the task reward in $NU (minted).
+  rpc SubmitReceipt(MsgSubmitReceipt) returns (MsgSubmitReceiptResponse);
+  // Stake moves coins from the caller into the module as thinker
+  // stake. A thinker must hold at least the minimum stake to
+  // submit receipts.
+  rpc Stake(MsgStake) returns (MsgStakeResponse);
+}
+
+message MsgRegisterThinker {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  string pubkey_hex = 2;
+}
+
+message MsgRegisterThinkerResponse {}
+
+message MsgSubmitTask {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  string task_id = 2;
+  string model_id = 3;
+  repeated int64 inputs = 4;
+  // Reward in $NU (1..10).
+  int64 reward = 5;
+}
+
+message MsgSubmitTaskResponse {}
+
+message MsgSubmitReceipt {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  Receipt receipt = 2;
+}
+
+message MsgSubmitReceiptResponse {
+  // Hex SHA-256 of the full receipt (signature included).
+  string receipt_hash = 1;
+  // Reward actually minted, in unu.
+  int64 reward_unu = 2;
+}
+
+message MsgStake {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  // Amount to stake, in unu.
+  int64 amount = 2;
+}
+
+message MsgStakeResponse {
+  // Total stake after this stake, in unu.
+  int64 stake = 1;
+}

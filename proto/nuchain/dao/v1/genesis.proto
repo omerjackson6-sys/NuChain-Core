@@ -1,0 +1,21 @@
+syntax = "proto3";
+package nuchain.dao.v1;
+
+import "nuchain/dao/v1/dao.proto";
+
+option go_package = "github.com/nuchain/nuchain/x/dao/types";
+
+// GenesisState is the DAO genesis state.
+message GenesisState {
+  DaoParams params = 1;
+  // One small, public genesis allocation to the DAO treasury only.
+  // DEV DEFAULT: 10,000,000 unut (10 Nu tokens) — open design
+  // number (genesis treasury amount).
+  int64 treasury_allocation_unut = 2;
+  repeated TokenLock locks = 3;
+  repeated Proposal proposals = 4;
+  repeated Vote votes = 5;
+  int64 total_minted_unut = 6;
+  uint64 next_proposal_id = 7;
+  uint64 next_lock_id = 8;
+}

@@ -1,0 +1,24 @@
+syntax = "proto3";
+package nuchain.pot.v1;
+
+import "nuchain/pot/v1/pot.proto";
+
+option go_package = "github.com/nuchain/nuchain/x/pot/types";
+
+// GenesisState is the Proof of Thought genesis state.
+message GenesisState {
+  // Tasks seeded at genesis (the five demo tasks).
+  repeated ThoughtTask tasks = 1;
+  // Reward per verified thought, in $NU (10 to start).
+  int64 reward_nu = 2;
+  // Hard cap, in $NU (210,000,000).
+  int64 cap_nu = 3;
+  // Stake slashed per fraudulent receipt, in unu.
+  int64 slash_unu = 4;
+  // Minimum stake to submit receipts, in unu.
+  int64 min_stake_unu = 5;
+  // Total minted so far, in unu (0 at genesis; kept for export).
+  int64 total_minted_unu = 6;
+  // Number of receipts accepted so far (0 at genesis).
+  int64 receipts_count = 7;
+}

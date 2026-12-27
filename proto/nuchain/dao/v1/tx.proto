@@ -1,0 +1,76 @@
+syntax = "proto3";
+package nuchain.dao.v1;
+
+import "cosmos/msg/v1/msg.proto";
+
+option go_package = "github.com/nuchain/nuchain/x/dao/types";
+
+// Msg is the DAO message service. There is deliberately NO mint
+// message: new Nu tokens enter circulation only through verified
+// PoT work (the pot module calls the DAO keeper after a receipt
+// verifies), plus the one-time genesis allocation to the treasury.
+// No discretionary minting, ever (TOKENOMICS.md distribution
+// rule 1).
+service Msg {
+  // LockTokens locks Nu tokens for governance. Voting weight is
+  // amount * duration multiplier.
+  rpc LockTokens(MsgLockTokens) returns (MsgLockTokensResponse);
+  // UnlockTokens releases a lock after its unlock time.
+  rpc UnlockTokens(MsgUnlockTokens) returns (MsgUnlockTokensResponse);
+  // SubmitProposal submits a text or param-change proposal.
+  rpc SubmitProposal(MsgSubmitProposal) returns (MsgSubmitProposalResponse);
+  // Vote casts a vote weighted by the voter's locked tokens.
+  rpc Vote(MsgVote) returns (MsgVoteResponse);
+}
+
+message MsgLockTokens {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  // Amount to lock, in unut.
+  int64 amount_unut = 2;
+  // Lock duration, in days (1, 7, 30, 90, 365).
+  int64 duration_days = 3;
+}
+
+message MsgLockTokensResponse {
+  uint64 lock_id = 1;
+  int64 weight = 2;
+}
+
+message MsgUnlockTokens {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  uint64 lock_id = 2;
+}
+
+message MsgUnlockTokensResponse {}
+
+message MsgSubmitProposal {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  string title = 2;
+  string description = 3;
+  // kind: "text" or "param_change".
+  string kind = 4;
+  // Param-change proposals only: parameter key ("mint_per_flop")
+  // and its new value (integer, as a string).
+  string param_key = 5;
+  string param_value = 6;
+}
+
+message MsgSubmitProposalResponse {
+  uint64 proposal_id = 1;
+  int64 end_height = 2;
+}
+
+message MsgVote {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  uint64 proposal_id = 2;
+  // choice: "yes", "no", "abstain".
+  string choice = 3;
+}
+
+message MsgVoteResponse {
+  int64 weight = 1;
+}

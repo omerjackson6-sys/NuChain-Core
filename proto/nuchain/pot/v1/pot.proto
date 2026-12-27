@@ -1,0 +1,59 @@
+syntax = "proto3";
+package nuchain.pot.v1;
+
+option go_package = "github.com/nuchain/nuchain/x/pot/types";
+
+// ThoughtTask is a task a payer posted and paid for. A task with
+// no payer has its receipts rejected (no payer, no mint).
+message ThoughtTask {
+  string task_id = 1;
+  string model_id = 2;
+  repeated int64 inputs = 3;
+  string payer = 4;
+  // Reward in $NU paid to the thinker on acceptance (10 to start).
+  int64 reward = 5;
+}
+
+// Receipt is a signed Proof-of-Thought receipt. Field names match
+// the Python/Go prototypes exactly.
+message Receipt {
+  string task_id = 1;
+  string model_id = 2;
+  string input_commit = 3;
+  string output_commit = 4;
+  int64 output = 5;
+  // Thinker is the thinker's bech32 address on-chain.
+  string thinker = 6;
+  int64 nonce = 7;
+  string payer = 8;
+  // Reward in $NU (10 to start).
+  int64 reward = 9;
+  int64 flops = 10;
+  // Hex-encoded Ed25519 signature over the canonical receipt body.
+  string signature = 11;
+}
+
+// Thinker is a registered thinker's on-chain state.
+message Thinker {
+  string address = 1;
+  // Hex-encoded Ed25519 public key used to verify receipts.
+  string pubkey_hex = 2;
+  // Stake held in the module, in unu (1 $NU = 1,000,000 unu).
+  int64 stake = 3;
+  // Next receipt nonce the thinker should use.
+  int64 next_nonce = 4;
+  // Number of receipts accepted for this thinker.
+  int64 receipts_count = 5;
+}
+
+// Stats is chain-wide Proof of Thought state.
+message Stats {
+  // Total $NU minted by verified thoughts so far.
+  int64 total_minted_nu = 1;
+  // Total minted in unu.
+  int64 total_minted_unu = 2;
+  int64 receipts_count = 3;
+  int64 tasks_count = 4;
+  // The Nu coin hard cap, in $NU (210,000,000).
+  int64 cap_nu = 5;
+}

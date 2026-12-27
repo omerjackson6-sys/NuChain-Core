@@ -1,0 +1,78 @@
+syntax = "proto3";
+package nuchain.dao.v1;
+
+option go_package = "github.com/nuchain/nuchain/x/dao/types";
+
+// TokenLock is a lock of Nu tokens for governance. Voting weight is
+// the locked amount times the duration multiplier. Raw holdings do
+// not govern — only locked tokens do (TOKENOMICS.md distribution
+// rule 3).
+message TokenLock {
+  uint64 id = 1;
+  string owner = 2;
+  // Amount locked, in unut (1 Nu token = 1,000,000 unut).
+  int64 amount_unut = 3;
+  // Lock duration, in days. Must be one of 1, 7, 30, 90, 365.
+  int64 duration_days = 4;
+  // Multiplier for this duration (1, 2, 4, 6, 10).
+  int64 multiplier = 5;
+  // Voting weight = amount_unut * multiplier.
+  int64 weight = 6;
+  // Unix time (seconds) when the lock can be released.
+  int64 unlock_time = 7;
+}
+
+// Proposal is a DAO proposal. kind is "text" or "param_change".
+message Proposal {
+  uint64 id = 1;
+  string proposer = 2;
+  string title = 3;
+  string description = 4;
+  // kind: "text" or "param_change".
+  string kind = 5;
+  // Param-change proposals only: the parameter to change
+  // ("mint_per_flop") and its new value.
+  string param_key = 6;
+  string param_value = 7;
+  // status: "voting", "passed", "rejected".
+  string status = 8;
+  int64 submit_height = 9;
+  int64 end_height = 10;
+  int64 yes_weight = 11;
+  int64 no_weight = 12;
+  int64 abstain_weight = 13;
+}
+
+// Vote is one voter's vote on a proposal. Weight is snapshotted
+// from the voter's locked tokens at vote time; one vote per voter
+// per proposal.
+message Vote {
+  uint64 proposal_id = 1;
+  string voter = 2;
+  // choice: "yes", "no", "abstain".
+  string choice = 3;
+  int64 weight = 4;
+}
+
+// DaoParams are the DAO module parameters.
+message DaoParams {
+  // Nu tokens minted per FLOP of verified work, in unut.
+  // DEV DEFAULT: 10,000 (open design number — mint rate constant).
+  int64 mint_per_flop = 1;
+  // Percent of collected tx fees (unu) routed to staked thinkers.
+  // DEV DEFAULT: 50.
+  int64 fee_share_pct = 2;
+  // Voting period, in blocks. DEV DEFAULT: 60.
+  int64 voting_period_blocks = 3;
+}
+
+// DaoStats is chain-wide DAO state.
+message DaoStats {
+  // Total Nu tokens minted by verified work, in unut.
+  int64 total_minted_unut = 1;
+  int64 proposals_count = 2;
+  // Treasury balance, in unut.
+  int64 treasury_unut = 3;
+  // Total tx fees (unu) distributed to thinkers so far.
+  int64 fee_share_distributed_unu = 4;
+}
