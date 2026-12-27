@@ -1,46 +1,56 @@
-# NuChain-Core
- The foundational Layer 1 blockchain protocol leveraging Proof of Thought (PoT) and verifiable AI (zkML).
-# NuChain-Core
+# NuChain — Free Thinker Chain (testnet-2)
 
-![NuChain Logo Placeholder]
-> **The world's first intelligent Layer 1, leveraging Proof of Thought (PoT) and verifiable AI (zkML) for boundless, sustainable scalability.**
+A Cosmos SDK Layer 1 built around **Proof of Thought**: useful AI
+compute work instead of wasted hashing, with a DAO governance module.
 
----
+Created by Omer Jackson, Chief Organizer.
 
-## 🧠 1. Key Differentiators
+## Status — honest version
 
-NuChain is engineered to transcend the traditional Blockchain Trilemma by integrating verifiable machine learning into its consensus mechanism.
+- Chain-id **`nuchain-testnet-2`**, launched Dec 27, 2026.
+- **Running locally only** (4 validators on one machine). It is
+  **not a public testnet yet** — no public RPC, seed, or faucet.
+  Going public needs hosted servers; that step has not happened.
+- **No mainnet. No token sale. No zkML proofs or EVM compatibility
+  yet** — those are design goals, not shipped features.
+- Verified Dec 27, 2026: 4 bonded validators with equal stake,
+  blocks ~every 6s, end-to-end bank transaction confirmed,
+  DAO voting period 17,280 blocks (~1 day).
 
-* **Proof of Thought (PoT):** Nodes secure the network by performing useful, verifiable AI/ML tasks instead of wasted computation.
-* **zkML Integration:** We use zk-STARKs to instantly verify complex AI computation, achieving high throughput ($TPS$) with uncompromising security.
-* **AI Security Sentinel:** An on-chain ML model scans transactions for fraud *before* they enter the block, providing a proactive security layer.
+## Genesis
 
-[Link to WHITEPAPER.pdf for mathematical proofs]
+- `genesis.json` in this repo is the public testnet-2 genesis.
+- SHA-256:
+  `7d6bb124410e5b1239d4845f0ff9c22c00683f50fadbf21a7f38d590ee3ac961`
 
-## 🛠️ 3. Getting Started: Run a Thinker Node
+## Build & run a node
 
-To participate in consensus and earn $NU rewards, clone the repository and run the client.
+Requires Go 1.23+.
 
-**Prerequisites:** [Rust stable](https://www.rust-lang.org/tools/install) (latest) or Go v1.21+
+```sh
+go build -o nuchaind ./cmd/nuchaind
+./nuchaind init <your-moniker> --chain-id nuchain-testnet-2
+cp genesis.json ~/.nuchaind/config/genesis.json
+./nuchaind start
+```
 
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/NuChain-Protocol/nuchain-core.git](https://github.com/NuChain-Protocol/nuchain-core.git)
-    cd nuchain-core
-    ```
-2.  **Build the Client:**
-    ```bash
-    # For Thinker Node with full verification capabilities
-    cargo build --release --features zkml-verifier
-    ```
-3.  **Start Local Node (Dev Mode):**
-    ```bash
-    ./target/release/nuchain-client --chain dev --thinker
-    ```
-    
-## 👨‍💻 4. Building on NuChain
+Until public seeds/RPC exist, a fresh node will not find peers —
+this is for building and inspecting the code, not joining a live
+network yet.
 
-Our goal is to create the best experience for dApp developers.
+## Layout
 
-* **[NuChain SDK (JavaScript)](./sdk/nuchain-js-sdk/):** The easiest way to interact with the NuChain RPC endpoint.
-* **Documentation Portal:** Start learning how to deploy smart contracts, query the chain state, and utilize verifiable AI oracles in our [Official Docs](https://docs.nuchain.io).
+- `x/pot/` — Proof of Thought module (tasks, receipts, rewards)
+- `x/dao/` — Nu token / DAO governance module
+- `proto/` — protobuf definitions
+- `scripts/` — local testnet setup/deploy scripts
+- `tools/` — receipt-building utilities
+
+## DAO defaults (current genesis)
+
+Treasury 10 tokens (genesis allocation, DAO treasury only — no
+founder allocation, sale, or airdrop) · mint 10,000 unut/FLOP ·
+fee share 50% · voting period 17,280 blocks · lock multipliers
+1x/2x/4x/6x/10x for 1/7/30/90/365 days · pass = yes > no · no quorum.
+
+Validator keys and node homes are never committed to this repo.
