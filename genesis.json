@@ -1,0 +1,514 @@
+{
+  "app_name": "\u003cappd\u003e",
+  "app_version": "",
+  "genesis_time": "2026-12-27T06:21:56.617916999Z",
+  "chain_id": "nuchain-testnet-2",
+  "initial_height": 1,
+  "app_hash": null,
+  "app_state": {
+    "auth": {
+      "params": {
+        "max_memo_characters": "256",
+        "tx_sig_limit": "7",
+        "tx_size_cost_per_byte": "10",
+        "sig_verify_cost_ed25519": "590",
+        "sig_verify_cost_secp256k1": "1000"
+      },
+      "accounts": [
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "nuchain1d87xxtyctax05cpv2dn5syqyucyg8nzk3d3rua",
+          "pub_key": null,
+          "account_number": "0",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "nuchain1upvk0xheyhjdkeuqxqxeaxzmgxeymefp7mk002",
+          "pub_key": null,
+          "account_number": "1",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "nuchain1u90ka74k0dm8z4mvzms4e2sjt3nhp6sjex5wfd",
+          "pub_key": null,
+          "account_number": "2",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "nuchain100k8t265y455hgn8fn79jaj8r42vh2nqdq3wux",
+          "pub_key": null,
+          "account_number": "3",
+          "sequence": "0"
+        }
+      ]
+    },
+    "bank": {
+      "params": {
+        "send_enabled": [],
+        "default_send_enabled": true
+      },
+      "balances": [
+        {
+          "address": "nuchain1d87xxtyctax05cpv2dn5syqyucyg8nzk3d3rua",
+          "coins": [
+            {
+              "denom": "unu",
+              "amount": "1000000000000"
+            }
+          ]
+        },
+        {
+          "address": "nuchain100k8t265y455hgn8fn79jaj8r42vh2nqdq3wux",
+          "coins": [
+            {
+              "denom": "unu",
+              "amount": "1000000000000"
+            }
+          ]
+        },
+        {
+          "address": "nuchain1upvk0xheyhjdkeuqxqxeaxzmgxeymefp7mk002",
+          "coins": [
+            {
+              "denom": "unu",
+              "amount": "1000000000000"
+            }
+          ]
+        },
+        {
+          "address": "nuchain1u90ka74k0dm8z4mvzms4e2sjt3nhp6sjex5wfd",
+          "coins": [
+            {
+              "denom": "unu",
+              "amount": "1000000000000"
+            }
+          ]
+        }
+      ],
+      "supply": [
+        {
+          "denom": "unu",
+          "amount": "4000000000000"
+        }
+      ],
+      "denom_metadata": [],
+      "send_enabled": []
+    },
+    "crisis": {
+      "constant_fee": {
+        "denom": "unu",
+        "amount": "1000"
+      }
+    },
+    "dao": {
+      "params": {
+        "mint_per_flop": "10000",
+        "fee_share_pct": "50",
+        "voting_period_blocks": "17280"
+      },
+      "treasury_allocation_unut": "10000000",
+      "locks": [],
+      "proposals": [],
+      "votes": [],
+      "total_minted_unut": "0",
+      "next_proposal_id": "1",
+      "next_lock_id": "1"
+    },
+    "distribution": {
+      "params": {
+        "community_tax": "0.020000000000000000",
+        "base_proposer_reward": "0.000000000000000000",
+        "bonus_proposer_reward": "0.000000000000000000",
+        "withdraw_addr_enabled": true
+      },
+      "fee_pool": {
+        "community_pool": []
+      },
+      "delegator_withdraw_infos": [],
+      "previous_proposer": "",
+      "outstanding_rewards": [],
+      "validator_accumulated_commissions": [],
+      "validator_historical_rewards": [],
+      "validator_current_rewards": [],
+      "delegator_starting_infos": [],
+      "validator_slash_events": []
+    },
+    "genutil": {
+      "gen_txs": [
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "val3",
+                  "identity": "",
+                  "website": "",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1",
+                "delegator_address": "",
+                "validator_address": "nuchainvaloper1u90ka74k0dm8z4mvzms4e2sjt3nhp6sjs5af2d",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "C8L4HCXKepd+B6DVL14FPPC6tZoDUO8ojQJLAz+1w90="
+                },
+                "value": {
+                  "denom": "unu",
+                  "amount": "100000000000"
+                }
+              }
+            ],
+            "memo": "152f71941a711f32ff82edcbcef6ff718d2d1cf1@198.19.0.2:26656",
+            "timeout_height": "0",
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.crypto.secp256k1.PubKey",
+                  "key": "A7MlReG1wMXhHnZ4l6eaYXgl0NhqyPeFtUQVC89kXrxd"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [],
+              "gas_limit": "200000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "/b4C1tJ7s2Q25SjrdQvoRb7cUa4N5BODkbY8Iuaagnon17/IInZZEhYkQbcup30sRJvUm/gxNjPxA2QuW20YWA=="
+          ]
+        },
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "val2",
+                  "identity": "",
+                  "website": "",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1",
+                "delegator_address": "",
+                "validator_address": "nuchainvaloper1upvk0xheyhjdkeuqxqxeaxzmgxeymefphflgv2",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "qk0Tkgq2mSGWSUngC4JnApSenO8n4obvz+CZMlqalpc="
+                },
+                "value": {
+                  "denom": "unu",
+                  "amount": "100000000000"
+                }
+              }
+            ],
+            "memo": "361d421028d5694e255bc36f6ac1974147038ab1@198.19.0.2:26656",
+            "timeout_height": "0",
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.crypto.secp256k1.PubKey",
+                  "key": "AhmnmvrIBxz8k6cC1aRLv9kq1Bzbzy5JfLekJ2DpQ90g"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [],
+              "gas_limit": "200000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "veWzeP8qwHNUjIhE+ltVIXTHQHQ2Mc7V7k53h9O2HExIb+imCQgbavkkd0WEdhCj25NBlgWH1b0e6bPdRi+/Lg=="
+          ]
+        },
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "val1",
+                  "identity": "",
+                  "website": "",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1",
+                "delegator_address": "",
+                "validator_address": "nuchainvaloper1d87xxtyctax05cpv2dn5syqyucyg8nzkclcyla",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "ZFZAq+epCErhtaOmjbWvUhHyktQTQWqeuOmBBE6juRk="
+                },
+                "value": {
+                  "denom": "unu",
+                  "amount": "100000000000"
+                }
+              }
+            ],
+            "memo": "947ef5c9378a478aa6783e6bd17c5136c318d771@198.19.0.2:26656",
+            "timeout_height": "0",
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.crypto.secp256k1.PubKey",
+                  "key": "A4lXRHh8hEY2uO+3i3IWyNJESEgQTGbBbFsxEix11RuB"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [],
+              "gas_limit": "200000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "lUbS3jiYFuCK+JKhiFEVd4WEQCkcKI9H1u/0waZoZEMbl7DTX1i7hqeBdSdFaSCPg0rJChz03gNh/mmLve0fPg=="
+          ]
+        },
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "val4",
+                  "identity": "",
+                  "website": "",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1",
+                "delegator_address": "",
+                "validator_address": "nuchainvaloper100k8t265y455hgn8fn79jaj8r42vh2nqyjcflx",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "iVqkhov/+0NwuT9qUKQ1wuiD9kkb4FlPGPHhB0Zpx3I="
+                },
+                "value": {
+                  "denom": "unu",
+                  "amount": "100000000000"
+                }
+              }
+            ],
+            "memo": "964bee588b6b1876e550cfe189f19c098a3d3f13@198.19.0.2:26656",
+            "timeout_height": "0",
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.crypto.secp256k1.PubKey",
+                  "key": "AtPoX8ywOMG1pbwRj8RD+YmaDmmHFmmslzEpMSgfciJ/"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [],
+              "gas_limit": "200000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "qdi7vgIrPjBjarhtS/CnD42HiYuvqgy0cOOgFrpN9QtfNADv8ZM1dx4NKG8OnOHk2tZw37Z0YvPdf02gTSdmiQ=="
+          ]
+        }
+      ]
+    },
+    "pot": {
+      "tasks": [
+        {
+          "task_id": "task-1",
+          "model_id": "tiny-1",
+          "inputs": [
+            "4",
+            "3",
+            "2",
+            "5"
+          ],
+          "payer": "payer-1",
+          "reward": "10"
+        },
+        {
+          "task_id": "task-2",
+          "model_id": "tiny-2",
+          "inputs": [
+            "1",
+            "6",
+            "3",
+            "2"
+          ],
+          "payer": "payer-1",
+          "reward": "10"
+        },
+        {
+          "task_id": "task-3",
+          "model_id": "tiny-1",
+          "inputs": [
+            "7",
+            "0",
+            "4",
+            "1"
+          ],
+          "payer": "payer-1",
+          "reward": "10"
+        },
+        {
+          "task_id": "task-4",
+          "model_id": "tiny-2",
+          "inputs": [
+            "2",
+            "2",
+            "8",
+            "3"
+          ],
+          "payer": "payer-1",
+          "reward": "10"
+        },
+        {
+          "task_id": "task-5",
+          "model_id": "tiny-1",
+          "inputs": [
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          "payer": "payer-1",
+          "reward": "10"
+        }
+      ],
+      "reward_nu": "10",
+      "cap_nu": "210000000",
+      "slash_unu": "10000000",
+      "min_stake_unu": "100000000",
+      "total_minted_unu": "0",
+      "receipts_count": "0"
+    },
+    "slashing": {
+      "params": {
+        "signed_blocks_window": "100",
+        "min_signed_per_window": "0.500000000000000000",
+        "downtime_jail_duration": "600s",
+        "slash_fraction_double_sign": "0.050000000000000000",
+        "slash_fraction_downtime": "0.010000000000000000"
+      },
+      "signing_infos": [],
+      "missed_blocks": []
+    },
+    "staking": {
+      "params": {
+        "unbonding_time": "1814400s",
+        "max_validators": 100,
+        "max_entries": 7,
+        "historical_entries": 10000,
+        "bond_denom": "unu",
+        "min_commission_rate": "0.000000000000000000"
+      },
+      "last_total_power": "0",
+      "last_validator_powers": [],
+      "validators": [],
+      "delegations": [],
+      "unbonding_delegations": [],
+      "redelegations": [],
+      "exported": false
+    }
+  },
+  "consensus": {
+    "params": {
+      "block": {
+        "max_bytes": "22020096",
+        "max_gas": "-1"
+      },
+      "evidence": {
+        "max_age_num_blocks": "100000",
+        "max_age_duration": "172800000000000",
+        "max_bytes": "1048576"
+      },
+      "validator": {
+        "pub_key_types": [
+          "ed25519"
+        ]
+      },
+      "version": {
+        "app": "0"
+      },
+      "abci": {
+        "vote_extensions_enable_height": "0"
+      }
+    }
+  }
+}
